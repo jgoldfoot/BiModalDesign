@@ -1392,8 +1392,11 @@ attribute named above was also renamed is not confirmed here and should be read
 from the current draft. On 23 November 2026 the repository began linking the
 `@w3c/webmcp-polyfill` npm package, which provides `document.modelContext` where
 it is not natively available; connecting to a browser agent still requires
-native support (PR #387). `implementation-status.md` is unchanged since 12
-November. Header 29 November 2026, retrieved 30 November 2026.
+native support (PR #387). Header 29 November 2026, retrieved 30 November 2026.
+On 10 December 2026 `implementation-status.md` added Opera: WebMCP is supported
+in Opera AI (Opera One, Opera GX, Opera Air) and Neon Chat (Opera Neon), per PR
+#412 and Opera's announcement of the same date; the first shipping browser
+support outside an origin trial. Retrieved 14 December 2026.
 
 **Defensive Design & Safety (ST-WebAgentBench Insights):** Benchmarks like
 **ST-WebAgentBench** emphasize the necessity of safety and trustworthiness. When
