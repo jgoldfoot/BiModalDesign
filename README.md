@@ -549,6 +549,20 @@ npm test
   into the training corpora behind computer-use agents: screen-reader label
   coverage is 17.74% in Rico and 57.27% in AndroidControl (arXiv:2611.16107) —
   Android only, so it bears on Layer 2 by analogy.
+- **Agent-side defenses do not stop visual prompt injection, and MCP gains a
+  push channel.** Across 360 webpage instances, 6 hijack strategies and 10
+  real-world websites, 10 defense configurations for computer-use agents and 11
+  for browser-use agents still saw average attack success of **91.87%** and
+  **91.99%** (arXiv:2611.29268) — the site's own confirmation steps and
+  structured interfaces stay the control that matters. On the protocol side, MCP
+  extensions now carry a stated maturity (Experimental, Beta, Stable, Core;
+  SEP-3392, Final), and the **Events** extension (SEP-3415, Final, merged 19
+  November 2026; `io.modelcontextprotocol/events`) lets a client subscribe to
+  server-side occurrences by poll, push or webhook. WebMCP replaced its
+  `RegisteredTool` dictionary with a UUID-keyed `Tool` interface on 19 November
+  (PR #348). A new benchmark also asks whether browser agents can _find_
+  accessibility issues: 686 executable tasks across Shopping, Shopping Admin,
+  GitLab and Reddit (arXiv:2611.35506; no headline score in the abstract).
 
 ---
 
@@ -876,6 +890,32 @@ npm test
   GUI Corpora Behind Computer-Use Agents" — Kraishan, Jitkajornwanich
   (arXiv:2611.16107, 11 November 2026). Screen-reader label coverage 17.74% in
   Rico, 57.27% in AndroidControl. Android only; bears on Layer 2 by analogy.
+- **Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection** —
+  Zhang, Zhong, Dai, Sun, Tao (arXiv:2611.29268, 22 November 2026). 360 webpage
+  instances, 6 hijack strategies, 10 real-world websites; 10 computer-use and 11
+  browser-use defense configurations; average attack success 91.87% and 91.99%
+  respectively.
+- **Can Browser Agents Detect Accessibility Issues?** — "An Interaction-Aware
+  Benchmark for Web Accessibility Testing" — Chen, Dong, Qiao, Qin, Lin,
+  Rajmohan (arXiv:2611.35506, 26 November 2026). 686 executable task definitions
+  across Shopping, Shopping Admin, GitLab and Reddit. No headline score in the
+  abstract.
+- **MCP Extension Lifecycle (SEP-3392)** — Process, Final; merged 29
+  October 2026. Four stages signalled by directory path: Experimental, Beta,
+  Stable, Core; Beta may not be skipped without a recorded Core Maintainer vote.
+  https://modelcontextprotocol.io/seps/3392-extension-lifecycle
+- **MCP Events Extension (SEP-3415)** — Extensions Track, Final; merged 19
+  November 2026; identifier `io.modelcontextprotocol/events`. Event types via
+  `events/list`; delivery by `events/poll`, `events/stream`, or webhook
+  (`events/subscribe`).
+  https://modelcontextprotocol.io/seps/3415-events-extension
+- **WebMCP, late November 2026** (retrieved 30 November 2026; header then read
+  29 November 2026): the `RegisteredTool` dictionary was replaced by a `Tool`
+  interface keyed by a per-tool UUID (PR #348, 19 November); `inputSchema` and
+  `annotations` are `null` when absent and a `Tool` is not serializable. The
+  repository now links the `@w3c/webmcp-polyfill` npm package (PR #387, 23
+  November); native browser support is still needed to reach an agent.
+  `implementation-status.md` unchanged since 12 November.
 
 ---
 
