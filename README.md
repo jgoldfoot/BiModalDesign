@@ -915,7 +915,12 @@ npm test
   `annotations` are `null` when absent and a `Tool` is not serializable. The
   repository now links the `@w3c/webmcp-polyfill` npm package (PR #387, 23
   November); native browser support is still needed to reach an agent.
-  `implementation-status.md` unchanged since 12 November.
+- **WebMCP, December 2026** — On 10 December 2026 `implementation-status.md`
+  added **Opera**: "WebMCP is supported in Opera AI (Opera One, Opera GX, and
+  Opera Air) and Neon Chat (Opera Neon)" (PR #412), alongside an Opera blog post
+  of the same date calling itself the first browser company to ship it. The
+  file's other rows are as of 12 November (Chrome 149 and Edge 150 origin
+  trials; Brave Leo default as of 1.102.2). Retrieved 14 December 2026.
 
 ---
 
