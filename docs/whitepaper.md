@@ -1379,6 +1379,22 @@ discovery to the caller's traversable so a parent or sibling document can
 contribute tools (11 November, PR #382). Header 19 November 2026, retrieved 22
 November 2026.
 
+**WebMCP, late November 2026.** On 19 November 2026 the `RegisteredTool`
+dictionary was replaced by a `Tool` interface that carries a per-tool UUID, and
+tools are now keyed and identified by that ID (PR #348, "Introduce the `Tool`
+interface"). The PR states this fixes race conditions such as unregistration
+during execution. Two compatibility consequences matter to page authors:
+`Tool#inputSchema` and `Tool#annotations` are `null` rather than `undefined`
+when absent, and a `Tool` is not serializable (`structuredClone` throws;
+`JSON.stringify` returns `{}`). Earlier references in this section to
+`RegisteredTool` describe the draft before that date; whether the `window`
+attribute named above was also renamed is not confirmed here and should be read
+from the current draft. On 23 November 2026 the repository began linking the
+`@w3c/webmcp-polyfill` npm package, which provides `document.modelContext` where
+it is not natively available; connecting to a browser agent still requires
+native support (PR #387). `implementation-status.md` is unchanged since 12
+November. Header 29 November 2026, retrieved 30 November 2026.
+
 **Defensive Design & Safety (ST-WebAgentBench Insights):** Benchmarks like
 **ST-WebAgentBench** emphasize the necessity of safety and trustworthiness. When
 exposing actions via Layer 2 or tools via Layer 5, explicit constraints are
@@ -1460,6 +1476,23 @@ returns an `InputRequiredResult` (`resultType: "input_required"`) carrying its
 `inputRequests`, and the client retries the original request with
 `inputResponses`. Layer 5 implementations written against the older
 bi-directional model should plan a migration.
+
+**Extension maturity and Events (SEP-3392, SEP-3415).** Extensions now carry a
+stated maturity. SEP-3392 "Extension Lifecycle" (Process, Final; PR merged 29
+October 2026) defines four stages — **Experimental**, **Beta**, **Stable** and
+**Core** — signalled by the extension's directory path. Experimental extensions
+may change at any time without notice; entering Beta requires an Extensions
+Track SEP, Stable a second one, and promotion into the core protocol a Standards
+Track SEP; Beta may not be skipped without a recorded Core Maintainer vote. For
+Layer 5 this gives implementers a reason to check an extension's stage before
+depending on it. SEP-3415 "Events Extension" (Extensions Track, Final; PR
+labelled final and merged 19 November 2026; identifier
+`io.modelcontextprotocol/events`) lets a client subscribe to upstream
+occurrences: a server lists event types with `events/list`, and the client
+receives them by polling (`events/poll`), by push (`events/stream`), or by
+webhook (`events/subscribe` / `events/unsubscribe`). It is the protocol's first
+standard route for a server to tell an agent that something changed, rather than
+waiting to be asked.
 
 #### **BiModal Design + MCP: Example**
 
@@ -1724,6 +1757,14 @@ compile-then-execute route — the planner never reads live page content — sco
 and 25.5% for browser-only (arXiv:2611.06039). MiniWeb corroborates the
 drag/drop finding: no open-weight agent above 24% (arXiv:2610.35823).
 
+**Agents as accessibility testers.** The inverse question now has a benchmark:
+"Can Browser Agents Detect Accessibility Issues?" (arXiv:2611.35506, 26
+November 2026) defines 686 executable, interaction-aware accessibility-testing
+tasks across the Shopping, Shopping Admin, GitLab and Reddit applications. Its
+abstract reports no headline score, so none is cited here; it is recorded as a
+candidate instrument for automated Layer 2 checks (§12.4), not as evidence about
+agent performance.
+
 ---
 
 ## **10. Generative Engine Optimization (GEO)**
@@ -1848,6 +1889,15 @@ manipulate LLM-based agents:
 - Content Security Policy headers limiting inline styles
 - Input sanitization for user-generated content
 - Monitoring for anomalous agent behavior patterns
+
+These mitigations are necessary but not sufficient on the agent side. A November
+2026 benchmark of 360 webpage instances across 6 hijack strategies and 10
+real-world websites tested 10 defense configurations for computer-use agents and
+11 for browser-use agents against adaptive visual prompt injection, and reports
+average attack success rates of 91.87% and 91.99% respectively
+(arXiv:2611.29268). A site cannot rely on the visiting agent to resist injected
+content; keeping consequential actions behind confirmation (§11.2) and behind
+structured Layer 4/5 interfaces remains the site's own control.
 
 ### **11.2 Agent Guardrails**
 
@@ -2718,11 +2768,12 @@ resilient, semantic, structured, and protocol-aware.
    every descendant frame before script runs (PR #275). Implementation status
    per the repository's `implementation-status.md`, re-checked 27 September 2026
    and unchanged since 7 September: Chrome 149 and Edge 150 origin trials, Brave
-   Leo AI chat experimental, ChatGPT Desktop listed as supported (added 26
-   August 2026, the first non-browser client), Firefox and Safari
-   standards-positions entries only. The repository's README lists headless task
-   completion as a goal and fully autonomous browser-less workflows as a
-   non-goal.
+   Leo AI chat experimental (since updated: supported as of Brave 1.102.2,
+   expected 5 January 2027; row changed 12 November 2026, PR #383), ChatGPT
+   Desktop listed as supported (added 26 August 2026, the first non-browser
+   client), Firefox and Safari standards-positions entries only. The
+   repository's README lists headless task completion as a goal and fully
+   autonomous browser-less workflows as a non-goal.
 3. **Agent-to-Agent Protocol (A2A)**: https://a2a-protocol.org — launched by
    Google April 2025; the Linux Foundation announced A2A as the project's new
    home on 23 June 2025. Specification v1.0.0 was released on 12 March 2026
@@ -2772,6 +2823,21 @@ resilient, semantic, structured, and protocol-aware.
    WebMCP as its normative deliverable adopted from the Community Group. The
    charter is a draft with placeholder dates. `implementation-status.md`
    unchanged.
+9. **MCP Extension Lifecycle (SEP-3392)**:
+   https://modelcontextprotocol.io/seps/3392-extension-lifecycle — Process,
+   Final; PR #3392 merged 29 October 2026. Stages Experimental, Beta, Stable,
+   Core.
+10. **MCP Events Extension (SEP-3415)**:
+    https://modelcontextprotocol.io/seps/3415-events-extension — Extensions
+    Track, Final; PR #3415 merged 19 November 2026. Identifier
+    `io.modelcontextprotocol/events`; `events/list`, `events/poll`,
+    `events/stream`, `events/subscribe`.
+11. **WebMCP, late November 2026 changes** (supplements items 2, 7 and 8;
+    retrieved 30 November 2026, when the header read 29 November 2026):
+    `RegisteredTool` dictionary replaced by a UUID-keyed `Tool` interface (PR
+    #348, merged 19 November 2026); `@w3c/webmcp-polyfill` linked from the
+    repository (PR #387, merged 23 November 2026).
+    https://github.com/webmachinelearning/webmcp/pull/348
 
 ### **Rendering & Performance**
 
@@ -2808,6 +2874,11 @@ resilient, semantic, structured, and protocol-aware.
     https://arxiv.org/abs/2611.17955
 14. **Trained on What Screen Readers Cannot Read** — Kraishan, Jitkajornwanich
     (2026). https://arxiv.org/abs/2611.16107
+15. **Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection**
+    — Zhang, Zhong, Dai, Sun, Tao (2026). https://arxiv.org/abs/2611.29268
+16. **Can Browser Agents Detect Accessibility Issues? An Interaction-Aware
+    Benchmark for Web Accessibility Testing** — Chen, Dong, Qiao, Qin, Lin,
+    Rajmohan (2026). https://arxiv.org/abs/2611.35506
 
 ### **BiModal Design Resources**
 
