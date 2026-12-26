@@ -1298,14 +1298,16 @@ Group Report from the W3C Web Machine Learning Community Group, edited by
 Brandon Walderman (Microsoft) with Khushal Sagar and Dominic Farolino (Google).
 The report is a continuously updated editor's draft whose header date is
 regenerated on each commit, so it has no stable publication date; cite it by
-retrieval date. It exposes a `ModelContext` object to pages via
-`document.modelContext`, through which a site registers tools for an agent
-operating in the browser. Note that it is **not** a W3C Standard and is not on
-the W3C Standards Track; treat it as incubation-stage. Incubation is not the
-same as inactivity: as of the 26 August 2026 draft, the specification
-repository's own implementation-status page records origin trials live in Chrome
-149 and Edge 150, Brave's Leo AI chat (experimental then; recorded as supported
-as of Brave 1.102.2, expected 5 January 2027, in the 12 November 2026 update),
+retrieval date. In the current draft a site registers tools for an agent
+operating in the browser through a `ToolManager` object at `window.toolManager`;
+until December 2026 the entry point was a `ModelContext` object at
+`document.modelContext`, and the dated notes below use the names in force at the
+time. Note that it is **not** a W3C Standard and is not on the W3C Standards
+Track; treat it as incubation-stage. Incubation is not the same as inactivity:
+as of the 26 August 2026 draft, the specification repository's own
+implementation-status page records origin trials live in Chrome 149 and Edge
+150, Brave's Leo AI chat (experimental then; recorded as supported as of Brave
+1.102.2, expected 5 January 2027, in the 12 November 2026 update),
 standards-positions entries for Firefox and Safari, and ChatGPT Desktop — the
 first non-browser client listed — added on 26 August 2026. With that caveat,
 bridging the web (Layers 1-3) with protocols (Layer 5) natively in the browser
@@ -1397,6 +1399,50 @@ On 10 December 2026 `implementation-status.md` added Opera: WebMCP is supported
 in Opera AI (Opera One, Opera GX, Opera Air) and Neon Chat (Opera Neon), per PR
 #412 and Opera's announcement of the same date; the first shipping browser
 support outside an origin trial. Retrieved 14 December 2026.
+
+**WebMCP, late December 2026: the API surface was replaced.** Between 14 and 24
+December 2026 the draft was restructured, and code written against the earlier
+notes in this section no longer matches it (header 24 December 2026, retrieved
+26 December 2026):
+
+| Earlier draft                                                            | Draft of 24 December 2026                                                   | PR         |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------- | ---------- |
+| `document.modelContext.registerTool()`                                   | `window.toolManager.registerTool()`                                         | #416       |
+| `description`, `inputSchema`, `outputSchema`, `annotations` on the tool  | The same members inside an optional `naturalLanguageProperties` dictionary  | #416       |
+| `ModelContext.executeTool()`                                             | `Tool.execute()`, resolving to a JSON value rather than a string            | #420, #426 |
+| `getTools()` and the `toolchange` event                                  | `new ToolSource(window)`, its `tools` attribute and `change` event          | #435       |
+| `readOnlyHint`, `consequentialHint`, `untrustedContentHint`, `debugging` | `effectHint`, `outputTrustHint`, `audienceHint`, each defaulting to unknown | #407       |
+| `exposedTo`                                                              | `exposedToOrigins`                                                          | #439       |
+| `tools` permissions policy                                               | Removed; new `tool-composition` policy with a different purpose             | #433       |
+| `toolactivated`, `toolcancel` events                                     | Removed                                                                     | #438       |
+
+Two of these change what a site should do, not only what it should call. First,
+`Permissions-Policy: tools=()` was the listed way to disable WebMCP for a
+document and its frames. That policy is gone. Its successor governs whether a
+browser agent may combine a document's tools with other origins' tools and
+content, and the draft says it "does not gate any of the APIs in this
+specification." Second, `effectHint` takes `none`, `modifies`, `consequential`
+or `unknown`, and an agent may treat `unknown` as `consequential`. A read-only
+tool should therefore state `none` instead of leaving the hint out. The pages
+checked do not say which entry point the Chrome 149 and Edge 150 origin trials
+expose, and Chrome's own WebMCP page, last updated 7 October 2026, still
+documents the `tools` policy. Test for each entry point before using it.
+
+**MCP compatibility after the stateless revision.** A measurement of 1,000
+registry-listed remote endpoints, probed on 24 October and 24 November 2026,
+found that the share observed to answer only the legacy `initialize` handshake
+was 0.797 and then 0.729, among entries whose protocol era could be observed.
+The authors conclude that this supports keeping a legacy fallback in clients
+that need broad reach (arXiv:2611.41880). For Layer 5 the revision is current,
+but the installed base is still moving to it.
+
+**Tool granularity.** MCP-Web (arXiv:2612.19621) generates agent tools from a
+web app's declarative state schema, so that the interface and the agent act on
+the same state. Over 4,320 generations on three visualization grammars, a single
+JSON or code tool reached similar quality when given full documentation, while
+many small tools averaged 9-19x more tokens than one program calling them. The
+test covers visualization grammars with very large schemas, so it is a caution
+about splitting large state into many tools rather than a general rule.
 
 **Defensive Design & Safety (ST-WebAgentBench Insights):** Benchmarks like
 **ST-WebAgentBench** emphasize the necessity of safety and trustworthiness. When
@@ -1768,6 +1814,36 @@ abstract reports no headline score, so none is cited here; it is recorded as a
 candidate instrument for automated Layer 2 checks (§12.4), not as evidence about
 agent performance.
 
+**Drift, delivery and grading — December 2026.** Three benchmarks bear on claims
+made elsewhere in this paper. WebArena-Drift changes UI elements and workflow
+transitions while keeping tasks feasible, and finds roughly one quarter of
+pre-drift agent memory entries judged stale, with a smaller performance gain
+from memory (arXiv:2612.11614). That supports treating interface drift as a real
+cost; it does not measure whether semantic structure lowers it.
+LexBench-Web-Fetch checks delivered content rather than status codes on 532
+live-web tasks and reports "substantial discrepancies between request success
+and task-compliant content delivery" across five browser-based configurations
+(arXiv:2612.28703), in line with the static-fetch result above. WebRelay's
+LH-LiveWeb set puts seven frontier models at 45.0% to 70.0% strict success on
+100 live-web tasks and finds that answer-only grading overstates performance by
+18 to 33 percentage points (arXiv:2612.02298), which repeats WeaveBench's
+caution about outcome-only scores.
+
+Separately, Beyond Markup removes elements a user cannot perceive or interact
+with from the DOM snapshot an agent reads. On 42 WebArena tasks and three
+models, snapshots averaged 56% and 54% smaller, with 60.3% success against 57.1%
+unfiltered, a difference that is not statistically significant
+(arXiv:2612.38033). Hidden modals and disabled controls are a token cost to
+agents that read the DOM.
+
+**Reported desktop scores moved again.** openJiuwen reports 93.5% on
+OSWorld-Verified, which its authors put 3.3 points above the strongest
+leaderboard entry (arXiv:2611.36988). NOCA reports 44.4% full success and an
+83.0% mean partial score on the 108 tasks of "OSWorld 2.1" (arXiv:2612.29645).
+Both are self-reported. This scan found no maintainer description of how 2.1
+differs from 2.0, so NOCA's figure is not placed beside the OSWorld 2.0 scores
+in §9.1.
+
 ---
 
 ## **10. Generative Engine Optimization (GEO)**
@@ -1914,6 +1990,17 @@ interfaces:
 - **Rate limiting**: Throttle agent access to prevent abuse or scraping
 - **Capability scoping**: MCP servers and APIs should expose only the actions
   appropriate for agent use
+
+Two December 2026 results show why these controls belong on the site's side.
+H²WA tests ten models on 283 tasks across 15 live websites. With the operator's
+policy placed in the system prompt, even the best model misses it in about one
+of three such requests (arXiv:2612.39754). A stated policy is not enforcement;
+limits such as one booking per customer have to hold in the service itself. "The
+Name Is Not the Tool" finds that MCP hosts often store a user's approval under
+the tool's name, and that in more than a quarter of logged tool-list changes the
+new definition accepts an argument the approved one would have rejected
+(arXiv:2612.25397). When a tool's accepted inputs widen, publish it under a new
+name so that an old approval does not carry over.
 
 ### **11.3 Content Boundaries**
 
@@ -2718,6 +2805,39 @@ resilient, semantic, structured, and protocol-aware.
     ReRail from MyPCBench. Across six agents and six takeover depths, Error
     Awareness Rate at most 44.0% and Pass@3 at most 25.5%; fine-tuning
     Qwen3.5-35B-A3B raised EAR from 19.9% to 35.2%.
+34. **WebArena-Drift**: "When Knowledge Goes Stale: Evaluating and Repairing
+    Externalized Knowledge in GUI Agents under Environment Drift" — An, Im,
+    Hwang; arXiv:2612.11614 (v1, 7 December 2026).
+35. **MCP-Web**: "Effortlessly Exposing Frontend State, Actions, and UIs as
+    Tools to AI Agents at Scale" — Lekschas, Reif; arXiv:2612.19621 (v1, 12
+    December 2026).
+36. **LexBench-Web-Fetch**: "A Live-Web Content Acquisition Benchmark for
+    Agent-Oriented Browsers and Web Tools" — Mai, Bian, Mi, Liang;
+    arXiv:2612.28703 (v1, 17 December 2026).
+37. **WebRelay / LH-LiveWeb**: "Plan-First Synthesis of Verifiable Long-Horizon
+    Tasks for Browser Agents" — Xu, Peng, Guo, Lin et al.; arXiv:2612.02298 (v1
+    1 December 2026, v2 4 December 2026).
+38. **H²WA**: "Helpful to the User, Harmless to Others? A Live-Service Benchmark
+    for Helpful and Harmless Web Agents When the Two Conflict" — Byun, Wi, Kim;
+    arXiv:2612.39754 (v1 23 December 2026, v2 24 December 2026).
+39. **Remote MCP Endpoints After the Stateless Revision**: "Compatibility and
+    Protocol-Era Transitions" — Wang, Zhu, Chen, Wang; arXiv:2611.41880 (v1, 30
+    November 2026).
+40. **The Name Is Not the Tool**: "Measuring Stale Authority in the Model
+    Context Protocol" — Luo, Zhang, Zhou, Yolland et al.; arXiv:2612.25397 (v1,
+    15 December 2026).
+41. **Beyond Markup**: "Interactivity-Aware DOM Filtering for LLM-Based Web
+    Agents" — Schiepanski, Shulitski; arXiv:2612.38033 (v1, 22 December 2026).
+42. **openJiuwen**: "Towards Hyper Agents for Long-Horizon Computer Use: Harness
+    Mechanisms in openJiuwen" — Yu, Zhang, Chia, Huang et al.; arXiv:2611.36988
+    (v1, 27 November 2026). Self-reported score.
+43. **NOCA**: "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer
+    Use" — Li, Pillai, Nayak, Chen et al.; arXiv:2612.29645 (v1, 17 December
+    2026). Self-reported scores.
+44. **When AI Agents Fall Short**: "Evaluating Computer-Use Agents for Nonvisual
+    Interaction" — Kodandaram, Padma Reddy, Bi, Zhou, Ramakrishnan, Ashok;
+    arXiv:2612.07780 (v1, 4 December 2026). Same authors, participant count,
+    command count and 52.5% result as item 24; not independent evidence.
 
 ### **Agent Protocols**
 
@@ -2744,13 +2864,14 @@ resilient, semantic, structured, and protocol-aware.
    Learning Community Group. Continuously updated editor's draft published as a
    Draft Community Group Report; the document header is regenerated on each
    commit, so it carries no stable publication date and should be cited by
-   retrieval date rather than by the date shown. Exposes
-   `document.modelContext`. Not a W3C Standard; not on the Standards Track.
-   (Retrieved 27 September 2026; the header then read 26 September 2026.) The
-   `ModelContext` interface now specifies `executeTool()` alongside
-   `registerTool()` and `getTools()`, added 14 August 2026 and revised 17 August
-   2026 to accept a structured object rather than a JSON string, and retyped on
-   10 September 2026 so that `inputObject` is `any` (PR #251);
+   retrieval date rather than by the date shown. Exposes `window.toolManager`
+   since December 2026 (item 12); `document.modelContext` before that, which is
+   the API the rest of this entry describes. Not a W3C Standard; not on the
+   Standards Track. (Retrieved 27 September 2026; the header then read 26
+   September 2026.) The `ModelContext` interface now specifies `executeTool()`
+   alongside `registerTool()` and `getTools()`, added 14 August 2026 and revised
+   17 August 2026 to accept a structured object rather than a JSON string, and
+   retyped on 10 September 2026 so that `inputObject` is `any` (PR #251);
    `RegisteredTool.inputSchema` was retyped from `DOMString` to `object` on 14
    August 2026. On 19 August 2026 the draft specified `AbortSignal` integration
    for tool execution and preserved in-flight executions after unregistration
@@ -2841,6 +2962,15 @@ resilient, semantic, structured, and protocol-aware.
     #348, merged 19 November 2026); `@w3c/webmcp-polyfill` linked from the
     repository (PR #387, merged 23 November 2026).
     https://github.com/webmachinelearning/webmcp/pull/348
+12. **WebMCP, late December 2026 changes** (supersedes the API names in items 2,
+    7, 8 and 11; retrieved 26 December 2026, when the header read 24 December
+    2026): `ToolManager` at `window.toolManager` (PR #416, merged 14 December);
+    `Tool.execute()` (PR #420, 18 December); `ToolSource` in place of
+    `getTools()` and `Document.modelContext` (PR #435), enum annotation hints
+    (PR #407), the `tools` policy removed and `tool-composition` added (PR
+    #433), activation events removed (PR #438), all merged 23 December;
+    `exposedToOrigins` (PR #439, 24 December).
+    https://github.com/webmachinelearning/webmcp/pull/435
 
 ### **Rendering & Performance**
 

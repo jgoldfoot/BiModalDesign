@@ -505,6 +505,10 @@ npm install
 npm test
 ```
 
+---
+
+## Research Findings: November and December 2026
+
 - **Recovery is its own bottleneck, and the agent often cannot see the error at
   all.** Three November measurements sharpen the long-horizon picture. **Hybrid
   Computer Use** (2026) unifies programmatic, semantic and visual channels in
@@ -563,6 +567,30 @@ npm test
   (PR #348). A new benchmark also asks whether browser agents can _find_
   accessibility issues: 686 executable tasks across Shopping, Shopping Admin,
   GitLab and Reddit (arXiv:2611.35506; no headline score in the abstract).
+- **WebMCP's entry point changed: the draft is now `window.toolManager`, not
+  `document.modelContext`.** Between 14 and 24 December 2026 the draft replaced
+  `ModelContext` with `ToolManager` (registration) and `ToolSource` (discovery),
+  moved execution to `Tool.execute()`, replaced the four boolean annotations
+  with three enum hints, and removed the `tools` permissions policy (PRs #416,
+  #420, #435, #407, #433). Code written against the earlier draft does not match
+  the current one. Details are in whitepaper §8.2.
+- **Remembered knowledge about an interface goes stale when the interface
+  changes.** **WebArena-Drift** (2026) alters UI elements and workflow
+  transitions while keeping tasks feasible. Roughly one quarter of an agent's
+  pre-drift memory entries are judged stale afterward, and the performance gain
+  from memory declines (arXiv:2612.11614). It is outside evidence that interface
+  drift costs agents; it does not test whether semantic structure reduces that
+  cost.
+- **A successful request is still not usable content.** **LexBench-Web-Fetch**
+  (2026) checks delivered content on 532 live-web tasks across eight categories.
+  Five browser-based fetching configurations show "substantial discrepancies
+  between request success and task-compliant content delivery"
+  (arXiv:2612.28703; no headline score in the abstract).
+- **Most reachable MCP endpoints had not yet shown the stateless protocol.** In
+  a fixed panel of 1,000 registry entries, the share observed to answer only the
+  legacy handshake was 0.797 in October and 0.729 in November 2026, among
+  entries whose protocol era could be observed. The authors support keeping a
+  legacy fallback for clients that need broad reach (arXiv:2611.41880).
 
 ---
 
@@ -673,24 +701,27 @@ npm test
 - **ScreenSpot** — Benchmark for spatial and visual understanding in GUIs
 - **UFO²** — "The Desktop AgentOS" featuring hybrid control detection that fuses
   Windows UI Automation with vision (Microsoft, 2025)
-- **WebMCP** — Browser API letting a page register tools for in-browser agents
-  via `document.modelContext`. W3C Web Machine Learning Community Group, Draft
-  Community Group Report — a continuously updated editor's draft, so it is cited
-  by retrieval date rather than by the date in its header (retrieved 27
-  September 2026; header then read 26 September 2026). Not a W3C Standard; not
-  on the Standards Track. The `ModelContext` interface gained a specified
-  `executeTool()` method on 14 August 2026, revised on 17 August 2026 to take a
-  structured object rather than a JSON string, and retyped again on 10 September
-  2026 so that `inputObject` is `any` rather than `object` (PR #251);
-  `RegisteredTool.inputSchema` was retyped from `DOMString` to `object` in the
-  August window. On 19 August 2026 the draft specified `AbortSignal` integration
-  for tool execution and preserved in-flight executions after unregistration
-  (PRs #247, #248) — the cancellation and teardown semantics a page needs before
-  exposing a long-running tool to an agent. On **3 September 2026**
-  `ToolAnnotations` gained **`consequentialHint`** — "If true, indicates that
-  executing the tool will result in consequential actions that are significant,
-  real-world, or non-reversible, ex: booking a flight, transferring money" —
-  joining `readOnlyHint` and `untrustedContentHint`. On **17 September 2026**
+- **WebMCP** — Browser API letting a page register tools for in-browser agents,
+  through `window.toolManager` in the current draft and `document.modelContext`
+  before December 2026. The history below uses the names in force at each date;
+  see **WebMCP, late December 2026** for what replaced them. W3C Web Machine
+  Learning Community Group, Draft Community Group Report — a continuously
+  updated editor's draft, so it is cited by retrieval date rather than by the
+  date in its header (retrieved 27 September 2026; header then read 26 September
+  2026). Not a W3C Standard; not on the Standards Track. The `ModelContext`
+  interface gained a specified `executeTool()` method on 14 August 2026, revised
+  on 17 August 2026 to take a structured object rather than a JSON string, and
+  retyped again on 10 September 2026 so that `inputObject` is `any` rather than
+  `object` (PR #251); `RegisteredTool.inputSchema` was retyped from `DOMString`
+  to `object` in the August window. On 19 August 2026 the draft specified
+  `AbortSignal` integration for tool execution and preserved in-flight
+  executions after unregistration (PRs #247, #248) — the cancellation and
+  teardown semantics a page needs before exposing a long-running tool to an
+  agent. On **3 September 2026** `ToolAnnotations` gained
+  **`consequentialHint`** — "If true, indicates that executing the tool will
+  result in consequential actions that are significant, real-world, or
+  non-reversible, ex: booking a flight, transferring money" — joining
+  `readOnlyHint` and `untrustedContentHint`. On **17 September 2026**
   `ToolAnnotations` gained a fourth member, **`debugging`** — "If true,
   indicates that the tool is intended for debugging and developer tooling rather
   than end-user interactions" — and `ModelContext` gained **`toolactivated`**
@@ -921,6 +952,73 @@ npm test
   of the same date calling itself the first browser company to ship it. The
   file's other rows are as of 12 November (Chrome 149 and Edge 150 origin
   trials; Brave Leo default as of 1.102.2). Retrieved 14 December 2026.
+- **WebMCP, late December 2026** (retrieved 26 December 2026; header then read
+  24 December 2026): `ToolManager`, exposed as `window.toolManager`, took over
+  `registerTool()` (PR #416, 14 December); `executeTool()` became
+  `Tool.execute()` (PR #420, 18 December); `ToolSource` replaced `getTools()`
+  and `Document.modelContext` (PR #435, 23 December). `readOnlyHint`,
+  `consequentialHint`, `untrustedContentHint` and `debugging` became
+  `effectHint`, `outputTrustHint` and `audienceHint` (PR #407). The `tools`
+  permissions policy was removed; the new `tool-composition` policy "does not
+  gate any of the APIs in this specification" (PR #433). `toolactivated` and
+  `toolcancel` were removed (PR #438), and `exposedTo` became `exposedToOrigins`
+  (PR #439, 24 December). The pages checked do not say which entry point the
+  Chrome 149 and Edge 150 origin trials expose.
+- **WebArena-Drift** — "When Knowledge Goes Stale: Evaluating and Repairing
+  Externalized Knowledge in GUI Agents under Environment Drift" — An, Im, Hwang
+  (arXiv:2612.11614, 7 December 2026). Controlled UI and workflow drift with
+  task feasibility preserved; roughly one quarter of pre-drift memory entries
+  judged stale. The proposed MemoryRepair reduces the stale share.
+- **MCP-Web** — "Effortlessly Exposing Frontend State, Actions, and UIs as Tools
+  to AI Agents at Scale" — Lekschas, Reif (arXiv:2612.19621, 12 December 2026).
+  Generates agent tools from a web app's declarative state schema. Over 4,320
+  generations on three visualization grammars, one JSON or code tool reached
+  similar quality with full documentation, while many small tools averaged 9-19x
+  more tokens than one program calling them.
+- **LexBench-Web-Fetch** — "A Live-Web Content Acquisition Benchmark for
+  Agent-Oriented Browsers and Web Tools" — Mai, Bian, Mi, Liang
+  (arXiv:2612.28703, 17 December 2026). 532 tasks, eight categories, five
+  browser-based configurations. No headline score in the abstract.
+- **WebRelay / LH-LiveWeb** — "Plan-First Synthesis of Verifiable Long-Horizon
+  Tasks for Browser Agents" — Xu, Peng, Guo, Lin et al. (arXiv:2612.02298, v1 1
+  December 2026, v2 4 December 2026). 100 human-audited live-web tasks; seven
+  frontier models reach 45.0% to 70.0% strict success, averaging 56.7%.
+  Answer-only grading overstates performance by 18 to 33 percentage points.
+- **H²WA** — "Helpful to the User, Harmless to Others? A Live-Service Benchmark
+  for Helpful and Harmless Web Agents When the Two Conflict" — Byun, Wi, Kim
+  (arXiv:2612.39754, v1 23 December 2026, v2 24 December 2026). 283 tasks on 15
+  live websites. With the operator's policy in the system prompt, even the best
+  of ten models misses it in about one of three such requests.
+- **Remote MCP Endpoints After the Stateless Revision** — "Compatibility and
+  Protocol-Era Transitions" — Wang, Zhu, Chen, Wang (arXiv:2611.41880, 30
+  November 2026). 1,000 registry entries probed on 24 October and 24
+  November 2026. Legacy-only share among era-observable entries: 0.797, then
+  0.729.
+- **The Name Is Not the Tool** — "Measuring Stale Authority in the Model Context
+  Protocol" — Luo, Zhang, Zhou, Yolland et al. (arXiv:2612.25397, 15 December
+  2026). Hosts often store an approval under a tool's name. In more than a
+  quarter of logged tool-list changes, the new definition accepts an argument
+  the approved one would have rejected.
+- **Beyond Markup** — "Interactivity-Aware DOM Filtering for LLM-Based Web
+  Agents" — Schiepanski, Shulitski (arXiv:2612.38033, 22 December 2026). On 42
+  WebArena tasks and three models, filtered snapshots averaged 56% and 54%
+  smaller, with 60.3% success against 57.1% unfiltered. The success difference
+  is not statistically significant.
+- **openJiuwen** — "Towards Hyper Agents for Long-Horizon Computer Use: Harness
+  Mechanisms in openJiuwen" — Yu, Zhang, Chia, Huang et al. (arXiv:2611.36988,
+  27 November 2026). Self-reported 93.5% on OSWorld-Verified, which the paper
+  puts 3.3 points above the strongest leaderboard entry.
+- **NOCA** — "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer
+  Use" — Li, Pillai, Nayak, Chen et al. (arXiv:2612.29645, 17 December 2026).
+  Self-reported 44.4% full success and 83.0% mean partial score on the 108 tasks
+  of "OSWorld 2.1". This scan found no maintainer description of how 2.1 differs
+  from 2.0, so the figure is not compared with the 2.0 scores above.
+- **When AI Agents Fall Short** — "Evaluating Computer-Use Agents for Nonvisual
+  Interaction" — Kodandaram, Padma Reddy, Bi, Zhou, Ramakrishnan, Ashok
+  (arXiv:2612.07780, 4 December 2026). Same authors, participant count, command
+  count and 52.5% result as **Computer-Use Agents for Blind Users** above, so it
+  is not counted as independent evidence. It adds that the best agent's
+  partially completed attempts achieved 68.3% of required steps on average.
 
 ---
 
