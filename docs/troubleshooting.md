@@ -537,17 +537,18 @@ test('Level 3: Structured data valid', async ({ page }) => {
 
 ## Migration from v2.x
 
-If your codebase uses `data-agent-*` attributes from v2.x, migrate to
-established standards:
+If your codebase uses `data-agent-*` attributes from v2.x, prefer the
+established standard wherever one covers the same semantics. Where none does,
+keep the attribute as a supplementary layer (whitepaper §7.2):
 
-| v2.x                           | v3.0                                      |
-| ------------------------------ | ----------------------------------------- |
-| `data-agent-component="nav"`   | `<nav aria-label="...">`                  |
-| `data-agent-action="buy"`      | `aria-label="Add to cart"`                |
-| `data-agent-field="price"`     | `itemprop="price"`                        |
-| `data-agent-context="product"` | `itemscope itemtype="schema.org/Product"` |
-| `data-agent-state="loading"`   | `aria-busy="true"`                        |
-| `data-agent-intent="checkout"` | `<form aria-label="Checkout">`            |
+| v2.x                           | v3.0                                                    |
+| ------------------------------ | ------------------------------------------------------- |
+| `data-agent-component="nav"`   | Keep (supplementary) alongside `<nav aria-label="...">` |
+| `data-agent-action="buy"`      | Keep, or pair with `aria-label="Add to cart"`           |
+| `data-agent-field="price"`     | `itemprop="price"`                                      |
+| `data-agent-context="product"` | `itemscope itemtype="schema.org/Product"`               |
+| `data-agent-state="loading"`   | `aria-busy="true"`                                      |
+| `data-agent-intent="checkout"` | `<form aria-label="Checkout">`                          |
 
 ## Getting Help
 

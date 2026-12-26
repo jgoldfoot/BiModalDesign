@@ -935,7 +935,7 @@ Licensed under the Apache License 2.0. See [LICENSE](LICENSE) for full details.
 **Joel Goldfoot** Design Leader | AI + Human-Agent Interaction Researcher
 
 [joel@goldfoot.com](mailto:joel@goldfoot.com)
-[linkedin.com/in/joelgoldfoot](https://linkedin.com/in/joelgoldfoot)
+[linkedin.com/in/goldfoot](https://linkedin.com/in/goldfoot)
 [bimodal.design](https://bimodal.design)
 
 ---
