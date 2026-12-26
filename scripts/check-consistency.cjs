@@ -89,6 +89,11 @@ const RULES = [
     re: /linkedin\.com\/in\/joelgoldfoot/,
     why: "Joel's profile is linkedin.com/in/goldfoot.",
   },
+  {
+    files: SPEC_DOCS,
+    re: /\b(?:TechGear Plus|CloudProject|NewsHub|SecureBank|HealthConnect)\b/,
+    why: 'Case study companies with no source, removed 2026-12-26. A named deployment needs evidence (whitepaper §14.1, §14.4).',
+  },
 ];
 
 let fails = 0,

@@ -1,33 +1,32 @@
-# BiModal Design Case Studies
+# BiModal Design Case Studies: Illustrative Scenarios
 
-Real-world examples demonstrating the impact of BiModal Design implementation
-across different industries and use cases.
+Scenarios showing how BiModal Design could apply in five industries.
+
+> **These are illustrative scenarios, not documented deployments.** No results
+> are claimed, and timelines are planning estimates. Earlier versions of this
+> document named companies and gave metrics, costs and returns. No source was
+> found for them, so they were removed on 26 December 2026. For documented
+> implementations, see whitepaper §14.2.
 
 ## Table of Contents
 
-1. [E-commerce Platform Success Story](#e-commerce-platform-success-story)
-2. [SaaS Application Transformation](#saas-application-transformation)
-3. [Content Management System Upgrade](#content-management-system-upgrade)
+1. [E-commerce Platform](#e-commerce-platform)
+2. [SaaS Application](#saas-application)
+3. [Content Management System](#content-management-system)
 4. [Financial Services Portal](#financial-services-portal)
-5. [Healthcare Platform Implementation](#healthcare-platform-implementation)
+5. [Healthcare Platform](#healthcare-platform)
 6. [Implementation Patterns Analysis](#implementation-patterns-analysis)
-7. [ROI and Business Impact](#roi-and-business-impact)
+7. [Measuring Results](#measuring-results)
 
-## E-commerce Platform Success Story
+## E-commerce Platform
 
-### Company Profile
-
-**Industry:** E-commerce Retail  
-**Size:** Mid-market (500+ employees)  
-**Technology Stack:** React SPA, Node.js, PostgreSQL  
-**Monthly Traffic:** 2M page views (15% from agents)
+**Starting point:** React SPA, Node.js, PostgreSQL
 
 ### The Challenge
 
-TechGear Plus, an electronics retailer, was experiencing significant issues with
-their product catalog accessibility:
+An electronics retailer has problems with its product catalog:
 
-- **15% agent failure rate** in checkout flows
+- **Agents fail** in checkout flows
 - **Poor SEO performance** due to client-side rendering
 - **Limited product discovery** by price comparison bots
 - **Accessibility compliance issues** affecting automated testing tools
@@ -35,7 +34,7 @@ their product catalog accessibility:
 
 ### Implementation Approach
 
-**Timeline:** 8 weeks  
+**Estimated timeline:** 8 weeks  
 **Framework:** Hybrid React SPA with SSR fallbacks  
 **Strategy:** Phased rollout starting with product pages
 
@@ -43,13 +42,11 @@ their product catalog accessibility:
 
 ```bash
 # Initial agent compatibility audit
-curl -H "User-Agent: GoogleBot/2.1" https://techgearplus.com/products
-# Result: Empty response - failed FR-1 compliance
+curl -H "User-Agent: GoogleBot/2.1" https://example.com/products
+# An empty response means FR-1 fails
 
-# Performance baseline
-lighthouse https://techgearplus.com/products
-# SEO Score: 45/100
-# Accessibility Score: 72/100
+# Record a performance baseline
+lighthouse https://example.com/products
 ```
 
 #### Phase 2: Server-Side Rendering Implementation (Week 3-5)
@@ -175,40 +172,6 @@ describe('Product Page Agent Compatibility', () => {
 });
 ```
 
-### Results and Impact
-
-#### Performance Metrics
-
-| Metric                   | Before      | After     | Improvement    |
-| ------------------------ | ----------- | --------- | -------------- |
-| Agent Success Rate       | 15%         | 73%       | **+58pp**      |
-| SEO Score                | 45/100      | 87/100    | **+42 points** |
-| Page Load Time (Agents)  | 3.2s        | 0.8s      | **-75%**       |
-| Content Accessibility    | JS Required | Immediate | **100%**       |
-| Structured Data Coverage | 0%          | 95%       | **+95pp**      |
-
-#### Business Impact
-
-- **Revenue Growth**: +22% from agent-driven transactions
-- **SEO Traffic**: +45% organic search traffic within 3 months
-- **Customer Support**: -30% tickets related to product information
-- **Price Comparison Inclusion**: +150% visibility on comparison sites
-- **Development Velocity**: +25% faster feature development
-
-#### Technical Achievements
-
-```javascript
-// Agent analytics dashboard data
-const agentMetrics = {
-  monthly_agent_visits: 285000,
-  successful_product_views: 207550,
-  completed_purchases: 15650,
-  average_session_value: 89.5,
-  cart_abandonment_rate: 0.24, // Down from 0.67
-  support_ticket_reduction: 0.31,
-};
-```
-
 ### Implementation Details
 
 #### Agent Detection Strategy
@@ -264,26 +227,26 @@ const getAgentOptimizations = (category) => {
   "@type": "Product",
   "name": "Wireless Bluetooth Headphones Pro",
   "image": [
-    "https://techgearplus.com/images/headphones-pro-1.jpg",
-    "https://techgearplus.com/images/headphones-pro-2.jpg"
+    "https://example.com/images/headphones-pro-1.jpg",
+    "https://example.com/images/headphones-pro-2.jpg"
   ],
   "description": "Premium wireless headphones with active noise cancellation",
   "sku": "TPG-123",
   "mpn": "WBHP-PRO-2024",
   "brand": {
     "@type": "Brand",
-    "name": "TechGear"
+    "name": "Example Brand"
   },
   "offers": {
     "@type": "Offer",
-    "url": "https://techgearplus.com/products/TPG-123",
+    "url": "https://example.com/products/TPG-123",
     "priceCurrency": "USD",
     "price": "199.99",
     "priceValidUntil": "2024-12-31",
     "availability": "https://schema.org/InStock",
     "seller": {
       "@type": "Organization",
-      "name": "TechGear Plus"
+      "name": "Example Store"
     }
   },
   "aggregateRating": {
@@ -294,52 +257,15 @@ const getAgentOptimizations = (category) => {
 }
 ```
 
-### Lessons Learned
-
-#### What Worked Well
-
-1. **Phased Implementation**: Gradual rollout reduced risk and allowed
-   optimization
-2. **Agent Categorization**: Different optimizations for different agent types
-   improved effectiveness
-3. **Performance Monitoring**: Real-time metrics helped identify and fix issues
-   quickly
-4. **Structured Data**: Rich markup significantly improved discoverability
-
-#### Challenges Faced
-
-1. **Legacy Code Integration**: Adapting existing React components required
-   careful refactoring
-2. **Cache Invalidation**: Balancing performance with dynamic content updates
-3. **Testing Complexity**: Ensuring compatibility across multiple agent types
-4. **Team Training**: Developers needed education on accessibility and semantic
-   markup
-
-#### Key Recommendations
-
-1. **Start with Most Trafficked Pages**: Focus on high-impact areas first
-2. **Invest in Testing Infrastructure**: Automated agent testing saves
-   significant time
-3. **Monitor Continuously**: Agent behavior can change, requiring ongoing
-   optimization
-4. **Document Everything**: Clear implementation guidelines help maintain
-   consistency
-
 ---
 
-## SaaS Application Transformation
+## SaaS Application
 
-### Company Profile
-
-**Industry:** Project Management Software  
-**Size:** Enterprise (2000+ employees)  
-**Technology Stack:** Vue.js SPA, Django REST API, PostgreSQL  
-**User Base:** 50K+ organizations, 500K+ individual users
+**Starting point:** Vue.js SPA, Django REST API, PostgreSQL
 
 ### The Challenge
 
-CloudProject, a project management platform, faced significant accessibility
-barriers:
+A project management platform has accessibility barriers:
 
 - **Zero agent compatibility** - purely client-side rendered
 - **Integration difficulties** with automation tools
@@ -349,7 +275,7 @@ barriers:
 
 ### Implementation Approach
 
-**Timeline:** 12 weeks  
+**Estimated timeline:** 12 weeks  
 **Framework:** Nuxt.js (Vue SSR) migration  
 **Strategy:** Complete platform overhaul with backward compatibility
 
@@ -392,12 +318,12 @@ export default {
 
   head() {
     return {
-      title: 'Project Dashboard - CloudProject',
+      title: 'Project Dashboard - Example Projects',
       meta: [
         {
           hid: 'description',
           name: 'description',
-          content: `Manage ${this.projects.length} projects with CloudProject`,
+          content: `Manage ${this.projects.length} projects with Example Projects`,
         },
         {
           name: 'agent-page',
@@ -552,26 +478,6 @@ export default {
 </template>
 ```
 
-### Results and Impact
-
-#### Technical Metrics
-
-| Metric                   | Before | After  | Improvement    |
-| ------------------------ | ------ | ------ | -------------- |
-| Agent Compatibility      | 0%     | 94%    | **+94pp**      |
-| API Discoverability      | 12%    | 89%    | **+77pp**      |
-| Integration Success Rate | 23%    | 87%    | **+64pp**      |
-| Accessibility Score      | 68/100 | 96/100 | **+28 points** |
-| SEO Performance          | 34/100 | 91/100 | **+57 points** |
-
-#### Business Outcomes
-
-- **API Usage**: +340% increase in programmatic access
-- **Enterprise Adoption**: +150% growth in enterprise accounts
-- **Integration Partners**: +280% increase in third-party integrations
-- **Support Costs**: -45% reduction in integration support tickets
-- **Compliance**: Achieved WCAG 2.1 AA compliance
-
 ### Key Implementation Features
 
 #### API Documentation Integration
@@ -579,7 +485,7 @@ export default {
 ```html
 <!-- Auto-generated API docs with agent optimization -->
 <section data-agent-component="api-documentation">
-  <h1 data-agent-content="api-title">CloudProject API v1.0</h1>
+  <h1 data-agent-content="api-title">Example Projects API v1.0</h1>
 
   <div data-agent-component="api-overview">
     <h2 data-agent-content="section-title">Authentication</h2>
@@ -634,18 +540,13 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
 
 ---
 
-## Content Management System Upgrade
+## Content Management System
 
-### Company Profile
-
-**Industry:** Digital Publishing  
-**Size:** Medium (200 employees)  
-**Technology Stack:** WordPress with React frontend  
-**Content Volume:** 50K+ articles, 500K+ monthly readers
+**Starting point:** WordPress with React frontend
 
 ### The Challenge
 
-NewsHub, a digital publishing platform, struggled with content discoverability:
+A digital publishing platform has content that is hard to discover:
 
 - **Poor article indexing** by search engines and news aggregators
 - **Limited accessibility** for automated content analysis tools
@@ -654,7 +555,7 @@ NewsHub, a digital publishing platform, struggled with content discoverability:
 
 ### Implementation Approach
 
-**Timeline:** 6 weeks  
+**Estimated timeline:** 6 weeks  
 **Framework:** Astro SSG with WordPress headless CMS  
 **Strategy:** Static generation with dynamic content capabilities
 
@@ -698,7 +599,7 @@ const publishDate = new Date(post.date).toISOString();
 
 <html lang="en" data-agent-framework="astro" data-agent-content-type="article">
 <head>
-  <title>{post.title.rendered} - NewsHub</title>
+  <title>{post.title.rendered} - Example News</title>
   <meta name="description" content={post.excerpt.rendered.replace(/<[^>]*>/g, '')} />
   <meta name="agent-page" content="article" />
   <meta name="agent-article-id" content={post.id} />
@@ -717,7 +618,7 @@ const publishDate = new Date(post.date).toISOString();
     },
     "publisher": {
       "@type": "Organization",
-      "name": "NewsHub",
+      "name": "Example News",
       "logo": {
         "@type": "ImageObject",
         "url": "https://newshub.com/logo.png"
@@ -733,7 +634,7 @@ const publishDate = new Date(post.date).toISOString();
 <body data-agent-content="article-page">
   <header role="banner">
     <nav data-agent-component="article-navigation" role="navigation">
-      <a href="/" data-agent-action="go-home">NewsHub</a>
+      <a href="/" data-agent-action="go-home">Example News</a>
       <a href="/categories" data-agent-action="browse-categories">Categories</a>
       <a href="/search" data-agent-action="search-articles">Search</a>
     </nav>
@@ -817,41 +718,15 @@ const publishDate = new Date(post.date).toISOString();
 </html>
 ```
 
-### Results and Impact
-
-#### Content Discovery Metrics
-
-| Metric                 | Before | After | Improvement |
-| ---------------------- | ------ | ----- | ----------- |
-| Search Engine Indexing | 45%    | 98%   | **+53pp**   |
-| News Aggregator Pickup | 12%    | 87%   | **+75pp**   |
-| Social Media Previews  | 34%    | 96%   | **+62pp**   |
-| Page Load Speed        | 2.8s   | 0.4s  | **-86%**    |
-| Content Accessibility  | 67%    | 99%   | **+32pp**   |
-
-#### Business Results
-
-- **Organic Traffic**: +125% increase in search traffic
-- **Content Syndication**: +450% pickup by news aggregators
-- **Social Engagement**: +78% improvement in social shares
-- **Revenue**: +34% increase in ad revenue due to higher traffic
-- **SEO Rankings**: Average position improved from 4.2 to 1.8
-
 ---
 
 ## Financial Services Portal
 
-### Company Profile
-
-**Industry:** Financial Technology  
-**Size:** Enterprise (5000+ employees)  
-**Technology Stack:** Angular SPA, .NET Core API, SQL Server  
-**Compliance:** SOX, PCI DSS, WCAG 2.1 AA required
+**Starting point:** Angular SPA, .NET Core API, SQL Server
 
 ### The Challenge
 
-SecureBank's online banking platform faced serious accessibility and automation
-challenges:
+An online banking platform has accessibility and automation problems:
 
 - **Failed accessibility audits** due to poor semantic structure
 - **Integration issues** with financial analysis tools and screen readers
@@ -860,7 +735,7 @@ challenges:
 
 ### Implementation Approach
 
-**Timeline:** 16 weeks (extended due to compliance requirements)  
+**Estimated timeline:** 16 weeks (extended due to compliance requirements)  
 **Framework:** Angular Universal (SSR) with accessibility enhancements  
 **Strategy:** Compliance-first implementation with extensive testing
 
@@ -1087,41 +962,16 @@ export class SecureAgentDetectionService {
 </main>
 ```
 
-### Results and Impact
-
-#### Compliance and Accessibility Metrics
-
-| Metric                      | Before | After | Improvement     |
-| --------------------------- | ------ | ----- | --------------- |
-| WCAG 2.1 AA Compliance      | 54%    | 98%   | **+44pp**       |
-| Screen Reader Compatibility | 32%    | 96%   | **+64pp**       |
-| Keyboard Navigation         | 67%    | 100%  | **+33pp**       |
-| API Integration Success     | 28%    | 91%   | **+63pp**       |
-| Audit Score                 | 2.1/5  | 4.8/5 | **+2.7 points** |
-
-#### Regulatory Impact
-
-- **Compliance Violations**: Reduced from 23 to 2 annual violations
-- **Accessibility Lawsuits**: Zero new cases filed (down from 3/year)
-- **Audit Costs**: -67% reduction in external audit expenses
-- **Remediation Time**: -89% faster issue resolution
-- **Customer Satisfaction**: +45% improvement in accessibility ratings
-
 ---
 
-## Healthcare Platform Implementation
+## Healthcare Platform
 
-### Company Profile
-
-**Industry:** Healthcare Technology  
-**Size:** Large (1500 employees)  
-**Technology Stack:** React Native Web, Node.js, MongoDB  
-**Compliance:** HIPAA, Section 508, WCAG 2.1 AA
+**Starting point:** React Native Web, Node.js, MongoDB
 
 ### The Challenge
 
-HealthConnect, a telemedicine platform, needed to ensure accessibility for both
-patients and healthcare automation systems:
+A telemedicine platform needs to be accessible to both patients and healthcare
+automation systems:
 
 - **Critical accessibility gaps** affecting patients with disabilities
 - **Integration barriers** with hospital management systems
@@ -1130,7 +980,7 @@ patients and healthcare automation systems:
 
 ### Implementation Approach
 
-**Timeline:** 20 weeks (extended for healthcare compliance)  
+**Estimated timeline:** 20 weeks (extended for healthcare compliance)  
 **Framework:** Next.js with specialized healthcare components  
 **Strategy:** Accessibility-first design with medical data standards
 
@@ -1411,7 +1261,7 @@ const PatientDashboard = ({ patient, appointments, isAgent }) => {
             lastReviewed: new Date().toISOString(),
             reviewedBy: {
               '@type': 'Organization',
-              name: 'HealthConnect Medical Team',
+              name: 'Example Medical Team',
             },
           }),
         }}
@@ -1495,35 +1345,15 @@ const AppointmentCard = ({ appointment, isAgent }) => {
 };
 ```
 
-### Results and Impact
-
-#### Healthcare Accessibility Metrics
-
-| Metric                   | Before    | After   | Improvement     |
-| ------------------------ | --------- | ------- | --------------- |
-| Section 508 Compliance   | 43%       | 99%     | **+56pp**       |
-| Screen Reader Success    | 38%       | 97%     | **+59pp**       |
-| EHR Integration Success  | 22%       | 89%     | **+67pp**       |
-| Patient Satisfaction     | 3.2/5     | 4.7/5   | **+1.5 points** |
-| Accessibility Violations | 127/month | 3/month | **-98%**        |
-
-#### Clinical Outcomes
-
-- **Patient Engagement**: +89% increase in portal usage
-- **Appointment No-Shows**: -34% reduction due to better accessibility
-- **Medication Adherence**: +23% improvement in prescription management
-- **Care Coordination**: +156% increase in provider-to-provider data sharing
-- **Compliance Costs**: -78% reduction in accessibility remediation
-
 ---
 
 ## Implementation Patterns Analysis
 
-### Common Success Factors
+### Common Approach
 
 #### 1. Phased Implementation Approach
 
-All successful implementations followed a similar pattern:
+A phased implementation works through these stages:
 
 - **Assessment Phase** (1-2 weeks): Understanding current state
 - **Foundation Phase** (2-3 weeks): Semantic HTML and accessibility
@@ -1533,13 +1363,13 @@ All successful implementations followed a similar pattern:
 
 #### 2. Framework Selection Criteria
 
-| Use Case           | Recommended Framework     | Success Rate |
-| ------------------ | ------------------------- | ------------ |
-| E-commerce         | Hybrid SPA/SSR            | 89%          |
-| Content Sites      | Static Generation (Astro) | 96%          |
-| SaaS Applications  | SSR (Next.js/Nuxt)        | 87%          |
-| Enterprise Portals | SSR with Security         | 91%          |
-| Healthcare/Finance | SSR + Compliance          | 94%          |
+| Use Case           | Recommended Framework     |
+| ------------------ | ------------------------- |
+| E-commerce         | Hybrid SPA/SSR            |
+| Content Sites      | Static Generation (Astro) |
+| SaaS Applications  | SSR (Next.js/Nuxt)        |
+| Enterprise Portals | SSR with Security         |
+| Healthcare/Finance | SSR + Compliance          |
 
 #### 3. Agent Categories and Optimization Strategies
 
@@ -1582,72 +1412,9 @@ const optimizationStrategies = {
 };
 ```
 
-### Performance Benchmarks
-
-#### Load Time Improvements
-
-| Implementation Type | Before | After | Improvement |
-| ------------------- | ------ | ----- | ----------- |
-| SSR Implementation  | 2.1s   | 0.7s  | **-67%**    |
-| SSG Implementation  | 1.8s   | 0.3s  | **-83%**    |
-| CSR Mitigation      | 3.2s   | 1.2s  | **-63%**    |
-| Hybrid Approach     | 2.5s   | 0.9s  | **-64%**    |
-
-#### Agent Success Rates
-
-| Industry           | Average Success Rate | Top Performers |
-| ------------------ | -------------------- | -------------- |
-| E-commerce         | 78%                  | 89%            |
-| SaaS               | 82%                  | 94%            |
-| Content/Publishing | 91%                  | 98%            |
-| Financial Services | 85%                  | 96%            |
-| Healthcare         | 88%                  | 97%            |
-
 ---
 
-## ROI and Business Impact
-
-### Quantified Benefits
-
-#### Revenue Impact
-
-- **E-commerce**: Average +28% revenue increase from agent-driven transactions
-- **SaaS**: +67% increase in API usage and enterprise adoption
-- **Content**: +89% improvement in organic traffic and ad revenue
-- **Financial**: +45% increase in digital engagement and satisfaction
-
-#### Cost Savings
-
-- **Development**: -34% reduction in accessibility remediation costs
-- **Support**: -52% decrease in integration and accessibility support tickets
-- **Compliance**: -67% reduction in audit and legal costs
-- **Maintenance**: -23% less time spent on cross-browser compatibility issues
-
-#### Time to Market
-
-- **New Features**: -41% faster deployment with accessible-first approach
-- **Third-party Integrations**: -78% faster partner onboarding
-- **Compliance Updates**: -89% faster regulatory compliance implementation
-
-### Investment Analysis
-
-#### Typical Implementation Costs
-
-| Project Size         | Initial Investment | Ongoing Maintenance | ROI Timeline |
-| -------------------- | ------------------ | ------------------- | ------------ |
-| Small (<10 pages)    | $15K - $25K        | $2K/month           | 6-9 months   |
-| Medium (10-50 pages) | $35K - $65K        | $5K/month           | 8-12 months  |
-| Large (50+ pages)    | $75K - $150K       | $10K/month          | 12-18 months |
-| Enterprise           | $200K+             | $20K+/month         | 18-24 months |
-
-#### Break-even Analysis
-
-Most organizations achieve break-even through:
-
-1. **Increased organic traffic** (3-6 months)
-2. **Reduced support costs** (6-9 months)
-3. **Improved conversion rates** (9-12 months)
-4. **Compliance cost savings** (12-18 months)
+## Measuring Results
 
 ### Success Metrics to Track
 
@@ -1675,12 +1442,12 @@ Most organizations achieve break-even through:
 
 ---
 
-## Lessons Learned
+## Guidance
 
 ### What Works Best
 
-1. **Start with SSR/SSG** when possible - highest success rates
-2. **Invest in testing infrastructure** early - saves significant time
+1. **Start with SSR/SSG** when possible
+2. **Invest in testing infrastructure** early
 3. **Train the entire team** on accessibility principles
 4. **Monitor continuously** - agent behavior evolves
 5. **Document everything** - knowledge transfer is critical

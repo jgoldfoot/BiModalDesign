@@ -53,7 +53,7 @@ BiModalDesign/
 │   ├── getting-started.md             # Quick start guide
 │   ├── troubleshooting.md             # Common issues and solutions
 │   ├── api-reference.md               # Technical reference
-│   └── case-studies.md                # Real-world examples
+│   └── case-studies.md                # Illustrative scenarios
 ├── examples/
 │   ├── csr-fail-example.html          # CSR that fails FR-1
 │   ├── ssr-pass-example.html          # SSR that passes FR-1
