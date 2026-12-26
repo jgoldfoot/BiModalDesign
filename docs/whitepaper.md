@@ -3,8 +3,8 @@
 _A Comprehensive White Paper — Version 3.0_
 
 **Author:** Joel Goldfoot **LinkedIn:**
-[linkedin.com/in/joelgoldfoot](https://linkedin.com/in/joelgoldfoot) **Date:**
-March 2026 **Version:** 3.0
+[linkedin.com/in/goldfoot](https://linkedin.com/in/goldfoot) **Date:** March
+2026 **Version:** 3.0
 
 ---
 
@@ -3024,11 +3024,11 @@ challenge of building interfaces that serve both human users and the growing
 ecosystem of AI agents.
 
 **Contact:** [joel@goldfoot.com](mailto:joel@goldfoot.com) **LinkedIn:**
-[linkedin.com/in/joelgoldfoot](https://linkedin.com/in/joelgoldfoot)
-**Website:** [bimodal.design](https://bimodal.design)
+[linkedin.com/in/goldfoot](https://linkedin.com/in/goldfoot) **Website:**
+[bimodal.design](https://bimodal.design)
 
 ---
 
-**Version 3.0 — March 2026** **Major Updates: Agent Capability Spectrum, Defense
+**Version 3.0 — June 2026** **Major Updates: Agent Capability Spectrum, Defense
 in Depth Layer Model, Agent Protocol Integration (MCP/A2A/NLWeb),
 Standards-Based Approach, Expanded GEO Framework**

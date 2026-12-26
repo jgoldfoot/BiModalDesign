@@ -72,6 +72,23 @@ const RULES = [
     re: /2025-11-25[^.\n]{0,40}\b(?:is )?(?:the )?(current|latest)\b/i,
     why: `2025-11-25 is superseded; the current MCP revision is ${FACTS.mcpCurrentRevision}.`,
   },
+  {
+    files: SPEC_DOCS,
+    re: /^## Commit Description\s*$/,
+    why: 'A pasted commit message: docs/api-reference.md once carried its whole text three times behind this heading (found 2026-12-26).',
+  },
+  {
+    files: SPEC_DOCS,
+    // Migration tables: these two attributes have no standard equivalent, so
+    // every table must say Keep (compliance-checklist, whitepaper §7.2).
+    re: /^\|\s*`data-agent-(?:component|action)="[^"]*"`\s*\|(?!\s*Keep\b)/,
+    why: 'data-agent-component and data-agent-action are kept as a supplementary layer, not migrated away (whitepaper §7.2).',
+  },
+  {
+    files: ALL_DOCS,
+    re: /linkedin\.com\/in\/joelgoldfoot/,
+    why: "Joel's profile is linkedin.com/in/goldfoot.",
+  },
 ];
 
 let fails = 0,
