@@ -80,6 +80,6 @@
     "access": "public"
   },
   "optionalDependencies": {
-    "puppeteer": "25.19.0"
+    "puppeteer": "26.3.0"
   }
 }
