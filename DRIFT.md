@@ -5,8 +5,8 @@ Living record of **genuine, unresolved** cross-artifact inconsistencies. Per
 each run and lists only real contradictions — not acceptable contextual
 variations.
 
-_Last reviewed: 2026-12-26 (the MCP discovery and WebMCP items; the two open
-items below are carried forward from 2026-08-03 without re-checking)_
+_Last reviewed: 2026-12-31 (the OSWorld 2.1 and WebMCP items; the two open items
+below are carried forward from 2026-08-03 without re-checking)_
 
 ## Open
 
@@ -37,6 +37,16 @@ needed:** add a sentence linking the two models, or leave them independent.
 
 ## Resolved this cycle
 
+- **[DRIFT] OSWorld 2.1** — README and whitepaper said no maintainer description
+  of OSWorld 2.1 had been found. The maintainers' repository has one, dated 16
+  September 2026. Both now cite it.
+- **[DRIFT] WebMCP origin trial API** — README and whitepaper said the pages
+  checked did not show which API Chrome documents. Chrome's imperative API guide
+  shows `document.modelContext`. Both now say so, next to the draft's
+  `window.toolManager`.
+
+### Resolved in earlier cycles
+
 - **[QUESTION] MCP discovery pattern (`application/mcp+json`)** — the README
   snippet and whitepaper §8.2 now label the `<link>` element as this framework's
   own non-standard hint, and name MCP Server Cards (SEP-2127) as the standard
@@ -47,8 +57,6 @@ needed:** add a sentence linking the two models, or leave them independent.
   history kept, with a pointer to what replaced it.
 - **[DRIFT] November findings under "Development Setup"** — README research
   findings sat below the install commands. They now have their own heading.
-
-### Resolved in earlier cycles
 
 - **[DRIFT] package.json description** — used the obsolete binary framing
   ("dual-mode interfaces … for both humans and AI agents"). Updated to the v3.0
