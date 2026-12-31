@@ -567,13 +567,39 @@ npm test
   (PR #348). A new benchmark also asks whether browser agents can _find_
   accessibility issues: 686 executable tasks across Shopping, Shopping Admin,
   GitLab and Reddit (arXiv:2611.35506; no headline score in the abstract).
+- **Weakening a site's semantics cost the agents that read its accessibility
+  tree.** **WebVariants** (2026, ICLR 2027) holds the task, the function and the
+  success check fixed and changes only how the site is built: nine websites,
+  five implementations each, 228 shared tasks. Replacing 25% of interactive
+  elements such as `<button>` and `<a>` with generic `<div>`s cut GPT-5.6-luna
+  from 43.42% to 21.05%; removing explicit roles, `aria-*` attributes and
+  alternative text cut it to 24.12%. Every model in the paper's main table that
+  read the accessibility tree, with or without a screenshot, scored lower on
+  both variants. The five screenshot-only agents showed no consistent direction
+  on either, and were more sensitive to changed labels and visual cues
+  (arXiv:2612.43324; scores are tasks passed in all three trials). Read beside
+  Affora above: adding annotations to an interface did not raise completion
+  there, while taking semantics away lowers it here. The agents that read the
+  tree also acted through it, choosing elements by an identifier assigned to
+  each actionable node, so part of the loss may be controls they could not
+  select. It is not a test of BiModal Design.
+- **On the same workflows, one model finished far more through the API than
+  through the GUI.** **CUAnything** (2026) builds graphical workbenches from
+  programmatic workflows and grades both routes with the source graders. On 600
+  AutomationBench workflows, DeepSeek V4.1 Flash completed **56.17%** of tasks
+  through the API and **9.17%** through the GUI "under the evaluated
+  configurations" (arXiv:2612.02927). It is one model on generated interfaces
+  read from screenshots, so it supports the direction of the Layer 4 argument
+  and does not size it for other sites.
 - **WebMCP's entry point changed: the draft is now `window.toolManager`, not
   `document.modelContext`.** Between 14 and 24 December 2026 the draft replaced
   `ModelContext` with `ToolManager` (registration) and `ToolSource` (discovery),
   moved execution to `Tool.execute()`, replaced the four boolean annotations
   with three enum hints, and removed the `tools` permissions policy (PRs #416,
-  #420, #435, #407, #433). Code written against the earlier draft does not match
-  the current one. Details are in whitepaper §8.2.
+  #420, #435, #407, #433). On 29 December `registerTool()` was reduced to a
+  single argument (PR #445). Code written against the earlier draft does not
+  match the current one, and Chrome's own guide still documents the earlier one.
+  Details are in whitepaper §8.2.
 - **Remembered knowledge about an interface goes stale when the interface
   changes.** **WebArena-Drift** (2026) alters UI elements and workflow
   transitions while keeping tasks feasible. Roughly one quarter of an agent's
@@ -962,8 +988,16 @@ npm test
   permissions policy was removed; the new `tool-composition` policy "does not
   gate any of the APIs in this specification" (PR #433). `toolactivated` and
   `toolcancel` were removed (PR #438), and `exposedTo` became `exposedToOrigins`
-  (PR #439, 24 December). The pages checked do not say which entry point the
-  Chrome 149 and Edge 150 origin trials expose.
+  (PR #439, 24 December).
+- **WebMCP, 29 December 2026** (retrieved 31 December 2026; header then read 29
+  December 2026): `registerTool()` now takes one `ToolManagerTool` dictionary.
+  `signal`, `exposedToOrigins` and `composedUnderAncestorOrigins` moved into it
+  from a separate options argument (PR #445). Chrome's imperative API guide
+  (last updated 26 November 2026) still documents `document.modelContext`. On 11
+  December 2026 the Chrome team asked to extend the origin trial of the "old"
+  API to Chrome 166, planning to ship the new one before then. No approval was
+  visible in the copy of the thread checked.
+  https://www.mail-archive.com/blink-dev@chromium.org/msg18165.html
 - **WebArena-Drift** — "When Knowledge Goes Stale: Evaluating and Repairing
   Externalized Knowledge in GUI Agents under Environment Drift" — An, Im, Hwang
   (arXiv:2612.11614, 7 December 2026). Controlled UI and workflow drift with
@@ -1011,14 +1045,26 @@ npm test
 - **NOCA** — "NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer
   Use" — Li, Pillai, Nayak, Chen et al. (arXiv:2612.29645, 17 December 2026).
   Self-reported 44.4% full success and 83.0% mean partial score on the 108 tasks
-  of "OSWorld 2.1". This scan found no maintainer description of how 2.1 differs
-  from 2.0, so the figure is not compared with the 2.0 scores above.
+  of OSWorld 2.1. The maintainers released `osworld-v2.1` on 16 September 2026
+  as "a new bug-fix release" with updated tasks, assets and mocked websites.
+  They define comparability by release, so the figure is not compared with the
+  2.0 scores above. https://github.com/xlang-ai/OSWorld-V2
 - **When AI Agents Fall Short** — "Evaluating Computer-Use Agents for Nonvisual
   Interaction" — Kodandaram, Padma Reddy, Bi, Zhou, Ramakrishnan, Ashok
   (arXiv:2612.07780, 4 December 2026). Same authors, participant count, command
   count and 52.5% result as **Computer-Use Agents for Blind Users** above, so it
   is not counted as independent evidence. It adds that the best agent's
   partially completed attempts achieved 68.3% of required steps on average.
+- **WebVariants** — "Same Website, Different Implementations: Rethinking
+  Robustness of Web Agents" — Kang, Kim (arXiv:2612.43324, 27 December 2026;
+  accepted to ICLR 2027). Nine websites derived from WebArena-Infinity, five
+  implementations each, 228 shared tasks, 1,140 task-environment instances. Up
+  to 50% of pairwise agent rankings reverse between implementations.
+- **CUAnything** — "Turning Programmatic Workflows into Computer-Use
+  Environments" — Wang, Xing, Liu, Shi (arXiv:2612.02927, 2 December 2026). 600
+  AutomationBench workflows and 246 OfficeQA questions rebuilt as graphical
+  workbenches; DeepSeek V4.1 Flash completes 56.17% of the 600 workflows through
+  the API and 9.17% through the GUI.
 
 ---
 
